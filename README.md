@@ -1,16 +1,13 @@
 # Trackbook
 
-Trackbook is a command line textbook price tracker. It lets a student
-search by textbook title or ISBN, compares mock listings from multiple
-sources, shows the lowest price, filters the results, and optionally saves
+Trackbook is a tool to help you find the best textbook price. It lets a student
+search by textbook title or ISBN, compares from multiple
+sources, shows the lowest price, filters the results, and saves
 books to a local tracker file so they can be checked again later.
 
 ## Project status
 
-This draft uses mock data instead of real web scraping. That keeps the
-program reliable for grading and matches the proposal's backup plan of
-using mock data or APIs for the search module. A future version could
-replace the mock listings in `search.py` with real marketplace scrapers.
+While all the sorting and search functionality works. This draft uses mock data instead of real web scraping. A future version could replace the mock listings /with real marketplace scrapers.
 
 ## Files
 
@@ -47,15 +44,8 @@ python main.py --help
 
 ## How to use the output
 
-Trackbook prints a sorted list of listings with the cheapest option first.
-The "Best deal" line shows the lowest price from the listings currently
-being displayed. If you use filters, the best deal is based on the filtered
-results.
-
-If you choose to save a search, Trackbook writes the current results to
-`tracked_books.json`. The next time the same textbook is saved, Trackbook
-compares the current listing URLs to the old saved URLs and prints a short
-notice if it sees a new listing.
+Trackbook automatically sorts the results from cheapest to most expensive, so the best option is always at the top. The "Best deal" line reflects whatever listings are currently on screen so if you've applied filters, it's showing you the best deal within those filters, not across everything.
+If you decide to save a search, Trackbook writes the results to a file called tracked_books.json. The next time you save that same book, Trackbook compares the new listings to what it saved before and gives you a heads-up if anything new has appeared.
 
 ## How to run the tests
 
