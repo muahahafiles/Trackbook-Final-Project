@@ -9,9 +9,9 @@ Users can search for textbooks by title or ISBN.
 import argparse
 
 from display import (
-    display_no_results,
-    display_results,
-    display_tracking_messages,
+    disp_no_results,
+    disp_results,
+    disp_tracking_msgs,
 )
 from search import search_by_isbn, search_by_title
 from textbook import Textbook
@@ -93,14 +93,14 @@ def run_one_search(
 ) -> None:
     """Display one search result and optionally save it to the tracker."""
     if not book.listings:
-        display_no_results()
+        disp_no_results()
         return
 
-    display_results(book, filters)
+    disp_results(book, filters)
 
     if should_save:
         messages = upd_tracked_book(book, tracker_file)
-        display_tracking_messages(messages)
+        disp_tracking_msgs(messages)
 
 
 def run_interactive() -> None:
@@ -118,14 +118,14 @@ def run_interactive() -> None:
             book = search_by_title(query["value"])
 
         if not book.listings:
-            display_no_results()
+            disp_no_results()
         else:
             filters = get_filter_options()
-            display_results(book, filters)
+            disp_results(book, filters)
 
             if ask_to_save_book():
                 messages = upd_tracked_book(book)
-                display_tracking_messages(messages)
+                disp_tracking_msgs(messages)
 
         again = input("Search for another textbook? [y/n]: ").strip().lower()
         if again != "y":
